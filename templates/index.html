@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f2f5ef">
+  <title>Weather, Now</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="wordmark" href="{{ url_for('index') }}" aria-label="Weather, Now home">
+        <span class="wordmark-icon" aria-hidden="true">◒</span>
+        <span>weather<span class="wordmark-light">, now</span></span>
+      </a>
+      <span class="live-label"><span class="live-dot"></span> LIVE CONDITIONS</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">A little clarity for the day ahead</p>
+        <h1 id="page-title">The weather,<br><em>where you are.</em></h1>
+        <form class="search-form" action="{{ url_for('index') }}" method="post">
+          <label class="visually-hidden" for="city">City name</label>
+          <span class="search-icon" aria-hidden="true">⌖</span>
+          <input id="city" name="city" type="search" placeholder="Search a city" value="{{ city }}" autocomplete="address-level2" required>
+          <button type="submit"><span>Find weather</span><span class="button-arrow" aria-hidden="true">↗</span></button>
+        </form>
+        {% if error %}<p class="form-error" role="alert">{{ error }}</p>{% endif %}
+      </section>
+
+      {% if weather %}
+      <section class="weather-panel" aria-label="Current weather for {{ weather.city }}">
+        <div class="weather-main">
+          <div class="place-line">
+            <span class="place-marker" aria-hidden="true">●</span>
+            <div>
+              <h2>{{ weather.city }}</h2>
+              <p>{% if weather.region %}{{ weather.region }}, {% endif %}{{ weather.country }}</p>
+            </div>
+          </div>
+          <div class="temperature-block">
+            <span class="weather-icon" role="img" aria-label="{{ weather.description }}">{{ weather.icon }}</span>
+            <div class="temperature">{{ weather.temperature }}<span>°C</span></div>
+          </div>
+          <p class="condition">{{ weather.description }}</p>
+          <p class="updated">Local time · {{ weather.time|replace('T', '  ') }}</p>
+        </div>
+        <div class="weather-details">
+          <p class="details-heading">RIGHT NOW <span>·</span> {{ weather.short_description }}</p>
+          <dl>
+            <div><dt>Feels like</dt><dd>{{ weather.feels_like }}°C</dd></div>
+            <div><dt>Humidity</dt><dd>{{ weather.humidity }}<small>%</small></dd></div>
+            <div><dt>Wind</dt><dd>{{ weather.wind_speed }}<small> km/h</small></dd></div>
+            <div><dt>Precipitation</dt><dd>{{ weather.precipitation }}<small> mm</small></dd></div>
+          </dl>
+          <p class="source-note">Current conditions · Open-Meteo</p>
+        </div>
+      </section>
+      {% else %}
+      <section class="empty-state" aria-label="Weather search prompt">
+        <div class="empty-orbit" aria-hidden="true"><span>☀</span><i></i></div>
+        <div class="empty-copy">
+          <p class="empty-kicker">YOUR LOCAL FORECAST</p>
+          <p class="empty-title">A fresh look<br>at right now.</p>
+          <p class="empty-hint">Search any city to bring its current conditions into view.</p>
+        </div>
+        <div class="empty-index" aria-hidden="true">01 <span>/</span> 01</div>
+      </section>
+      {% endif %}
+    </main>
+
+    <footer class="footer">
+      <span>Weather, Now <span class="footer-mark">©</span> 2026</span>
+      <span>Data by <a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></span>
+    </footer>
+  </div>
+</body>
+</html>
